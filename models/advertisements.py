@@ -1,12 +1,18 @@
-from pydantic import BaseModel, Field
-from utils.fakers import random_string, random_float, random_int
+from pydantic import BaseModel
+
+
+class CreateAdvertisementRequest(BaseModel):
+    title: str
+    description: str
+    price: float | None = None
+    quantity: int | None = None
 
 
 class UpdateAdvertisementRequest(BaseModel):
-    title: str | None = Field(default_factory=random_string)
-    description: str | None = Field(default_factory=random_string)
-    price: float | None = Field(default_factory=random_float)
-    quantity: int | None = Field(default_factory=random_int)
+    title: str | None = None
+    description: str | None = None
+    price: float | None = None
+    quantity: int | None = None
 
 
 class AdvertisementCreateResponse(BaseModel):
