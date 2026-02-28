@@ -13,40 +13,40 @@
 ## Структура проекта
 
 api-tests/
-├── clients/ # HTTP-клиенты — обёртки над requests
-│ ├── http_client.py # Базовый HTTPClient (Session + allure steps)
-│ ├── builder.py # get_http_client() — сборка клиента с токеном
-│ ├── auth_client.py # /auth/login, /auth/register, /auth/logout
-│ ├── advertisements_client.py # CRUD /advertisement, /advertisements
-│ └── photos_client.py # /advertisements/{id}/photos
-├── models/ # Pydantic-модели request/response
+├── clients/                    # HTTP-клиенты — обёртки над requests
+│ ├── http_client.py            # Базовый HTTPClient (Session + allure steps)
+│ ├── builder.py                # get_http_client() — сборка клиента с токеном
+│ ├── auth_client.py            # /auth/login, /auth/register, /auth/logout
+│ ├── advertisements_client.py  # CRUD /advertisement, /advertisements
+│ └── photos_client.py          # /advertisements/{id}/photos
+├── models/                     # Pydantic-модели request/response
 │ ├── auth.py
 │ ├── advertisements.py
 │ └── photos.py
-├── managers/ # Бизнес-логика поверх клиентов
+├── managers/                   # Бизнес-логика поверх клиентов
 │ ├── auth_manager.py
 │ └── advertisements_manager.py
 ├── utils/
-│ ├── assertions/ # Переиспользуемые проверки ответов
+│ ├── assertions/               # Переиспользуемые проверки ответов
 │ │ ├── auth.py
 │ │ └── advertisements.py
 │ ├── constants/
-│ │ └── routes.py # APIRoutes enum
-│ ├── fixtures/ # Фикстуры по сущностям
+│ │ └── routes.py               # APIRoutes enum
+│ ├── fixtures/                 # Фикстуры по сущностям
 │ │ ├── auth.py
 │ │ └── advertisements.py
-│ ├── fakers.py # Генераторы случайных данных
+│ ├── fakers.py                 # Генераторы случайных данных
 │ ├── logger.py
 │ └── file_helper.py
 ├── tests/
-│ ├── conftest.py # pytest_plugins
-│ ├── testdata/ # Тестовые файлы (фото и т.д.)
+│ ├── conftest.py               # pytest_plugins
+│ ├── testdata/                 # Тестовые файлы (фото и т.д.)
 │ │ └── test_photo.png
 │ └── scenarios/
 │ ├── test_advertisements.py
 │ └── test_my_advertisements.py
-├── settings.py # Конфиг через pydantic-settings
-├── .env # Дефолтные переменные (коммитится)
+├── settings.py                 # Конфиг через pydantic-settings
+├── .env                        # Дефолтные переменные (коммитится)
 ├── pytest.ini
 └── requirements.txt
 
@@ -57,9 +57,9 @@ api-tests/
 ## Локальный запуск
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 
-.venv\Scripts\activate
+.venv/bin/activate
 
 pip install -r requirements.txt
 
