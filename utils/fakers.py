@@ -1,7 +1,9 @@
 from faker import Faker
 
 from models.advertisements import CreateAdvertisementRequest
-from models.auth import RegisterRequest
+from models.auth import RegisterRequest, LoginRequest
+from settings import base_settings
+
 
 fake = Faker()
 
@@ -12,6 +14,13 @@ def random_register_request() -> RegisterRequest:
         password=fake.password(length=10, special_chars=True, digits=True, upper_case=True),
         first_name=fake.first_name(),
         last_name=fake.last_name()
+    )
+
+
+def default_login_request() -> LoginRequest:
+    return LoginRequest(
+        email=base_settings.test_user.email,
+        password=base_settings.test_user.password
     )
 
 

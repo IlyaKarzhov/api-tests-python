@@ -1,7 +1,5 @@
 from pydantic import BaseModel
 
-from settings import base_settings
-
 
 class RegisterRequest(BaseModel):
     email: str
@@ -11,8 +9,8 @@ class RegisterRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: str = base_settings.test_user.email
-    password: str = base_settings.test_user.password
+    email: str
+    password: str
 
 
 class UserResponse(BaseModel):
