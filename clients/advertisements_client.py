@@ -12,6 +12,7 @@ class AdvertisementsClient:
     def __init__(self, client: HTTPClient):
         self.client = client
 
+    #!!! Обязательно к этому вернуться, нужно проверть модель реквеста/респонса и swagger насчет этого endpoint'а
     @allure.step("Get advertisements list")
     def get_advertisements_api(self, **params) -> Response:
         return self.client.get(APIRoutes.ADVERTISEMENTS, params=params)
@@ -36,6 +37,8 @@ class AdvertisementsClient:
             files = [("photos", (photo_path.name, photo, mime_type))]
             return self.client.post(APIRoutes.ADVERTISEMENT, data=data, files=files)
 
+
+    #!!! Здесь нужно перед PUT обязательно получать поля через GET, чтобы дальше сверить изменили ли мы то, что хотели и не затронули лишнего. (в сваггере стоит PUT — думал реализовать через PATCH...)
     @allure.step("Update advertisement {advertisement_id}")
     def update_advertisement_api(
         self,
