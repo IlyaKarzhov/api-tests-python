@@ -8,7 +8,6 @@ class APIRoutes(str, Enum):
     ADVERTISEMENTS = "/advertisements"
     ADVERTISEMENT = "/advertisement"
     MY_ADVERTISEMENTS = "/my/advertisements"
-    PHOTOS = "/photos"
 
     def __str__(self) -> str:
         return self.value

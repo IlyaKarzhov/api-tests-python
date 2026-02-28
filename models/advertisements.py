@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from models.photos import PhotoResponse
 
 
 class CreateAdvertisementRequest(BaseModel):
@@ -22,6 +23,7 @@ class AdvertisementCreateResponse(BaseModel):
     price: float | None = None
     quantity: int | None = None
     user_id: str
+    photos: list[PhotoResponse] = []
     created_at: str
     updated_at: str
 
