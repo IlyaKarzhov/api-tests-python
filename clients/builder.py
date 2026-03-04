@@ -3,7 +3,9 @@ from settings import base_settings
 
 
 def get_http_client(token: str = None) -> HTTPClient:
-    headers = {}
+    headers = {
+        "User-Agent": "TestClient/1.0",
+    }
 
     if token:
         headers["Authorization"] = f"Bearer {token}"
