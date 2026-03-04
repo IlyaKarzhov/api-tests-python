@@ -1,7 +1,10 @@
 .venv/
-
 .env.override
 
 __pycache__
+*.pyc
 
 allure-results
+allure-report/
+
+.pytest_cache/

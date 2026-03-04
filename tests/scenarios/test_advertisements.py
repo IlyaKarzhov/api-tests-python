@@ -1,5 +1,4 @@
 import allure
-import pytest
 
 from managers.advertisements_manager import AdvertisementsManager
 from models.advertisements import (
